@@ -9,9 +9,12 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     }),
   ],
   callbacks: {
-    async signIn({ profile }) {
+    async signIn({ profile, account }) {
+      // aceita pelo domínio hosted (hd) ou pelo email diretamente
+      const hd = (profile as any)?.hd ?? "";
       const email = profile?.email ?? "";
-      return email.endsWith("@druidcreative.com.br");
+      const allowedDomains = ["druidcreative.gg", "druidcreative.com.br"];
+      return allowedDomains.includes(hd) || allowedDomains.some(d => email.endsWith(`@${d}`));
     },
     async session({ session }) {
       return session;

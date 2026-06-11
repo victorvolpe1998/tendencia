@@ -1,4 +1,4 @@
-export type Platform = "meta" | "tiktok" | "linkedin" | "x" | "google" | "geral";
+export type Platform = "meta" | "tiktok" | "linkedin" | "x" | "google" | "gaming" | "geral";
 
 export interface FeedSource {
   name: string;
@@ -29,6 +29,10 @@ export const FEED_SOURCES: FeedSource[] = [
   { name: "YouTube Official Blog", url: "https://blog.youtube/rss/", platform: "google", lang: "en" },
   { name: "Think with Google", url: "https://www.thinkwithgoogle.com/rss/", platform: "google", lang: "en" },
 
+  // Gaming Marketing
+  { name: "Esports Insider", url: "https://esportsinsider.com/feed/", platform: "gaming", lang: "en" },
+  { name: "Dot Esports – Business", url: "https://dotesports.com/business/feed", platform: "gaming", lang: "en" },
+
   // PT-BR Geral
   { name: "Meio & Mensagem", url: "https://www.meioemensagem.com.br/feed/", platform: "geral", lang: "pt" },
   { name: "Proxxima", url: "https://www.proxxima.com.br/feed/", platform: "geral", lang: "pt" },
@@ -40,11 +44,22 @@ export const FEED_SOURCES: FeedSource[] = [
   { name: "Campaign", url: "https://www.campaignlive.com/rss", platform: "geral", lang: "en" },
 ];
 
-export const PLATFORM_CONFIG: Record<Platform, { label: string; color: string; icon: string }> = {
-  meta: { label: "Meta", color: "bg-blue-500", icon: "🔵" },
-  tiktok: { label: "TikTok", color: "bg-black", icon: "🎵" },
-  linkedin: { label: "LinkedIn", color: "bg-blue-700", icon: "💼" },
-  x: { label: "X / Twitter", color: "bg-gray-900", icon: "✖" },
-  google: { label: "Google / YouTube", color: "bg-red-500", icon: "▶" },
-  geral: { label: "Geral", color: "bg-purple-600", icon: "📢" },
+export const PLATFORM_CONFIG: Record<Platform, { label: string }> = {
+  meta:     { label: "Meta" },
+  tiktok:   { label: "TikTok" },
+  linkedin: { label: "LinkedIn" },
+  x:        { label: "X / Twitter" },
+  google:   { label: "Google / YouTube" },
+  gaming:   { label: "Gaming" },
+  geral:    { label: "Geral" },
+};
+
+export const PLATFORM_COLORS: Record<Platform, string> = {
+  meta:     "#1877F2",
+  tiktok:   "#ffffff",
+  linkedin: "#0A66C2",
+  x:        "#e7e7e7",
+  google:   "#EA4335",
+  gaming:   "#A78BFA",
+  geral:    "#FF6B9D",
 };

@@ -4,22 +4,49 @@ import { signIn } from "next-auth/react";
 
 export default function LoginPage() {
   return (
-    <main className="min-h-screen bg-[#0a0a0a] flex items-center justify-center">
-      <div className="text-center space-y-8">
-        <div>
-          <h1 className="text-6xl font-black tracking-tighter text-white">
-            TENDENC<span className="text-purple-500">.IA</span>
-          </h1>
-          <p className="mt-3 text-gray-400 text-lg">
-            Tendências de publicidade e social media em tempo real
-          </p>
-        </div>
+    <main className="min-h-screen bg-[#FF6B9D] flex flex-col overflow-hidden">
+      {/* Top bar */}
+      <div className="flex items-center justify-between px-8 pt-8">
+        <span className="text-xs font-mono text-black/50 tracking-widest uppercase">Druid Creative</span>
+        <span className="text-xs font-mono text-black/50 tracking-widest uppercase">2025</span>
+      </div>
 
+      {/* Hero */}
+      <div className="flex-1 flex flex-col justify-center px-8 pb-0 -mt-8">
+        <div className="relative">
+          <h1
+            className="text-[22vw] leading-[0.85] tracking-tight text-black select-none"
+            style={{ fontFamily: "var(--font-bebas)" }}
+          >
+            TENDENC
+          </h1>
+          <div className="flex items-end gap-6">
+            <h1
+              className="text-[22vw] leading-[0.85] tracking-tight text-white select-none"
+              style={{ fontFamily: "var(--font-bebas)" }}
+            >
+              .IA
+            </h1>
+            <div className="mb-4 pb-1 max-w-xs">
+              <p className="text-sm text-black/70 leading-snug">
+                Tendências de publicidade e social media em tempo real — para o time Druid.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Bottom strip */}
+      <div className="border-t-2 border-black/20 mx-8 mt-4" />
+      <div className="flex items-center justify-between px-8 py-8">
+        <span className="text-xs font-mono text-black/50 uppercase tracking-widest">
+          @druidcreative.gg
+        </span>
         <button
           onClick={() => signIn("google", { callbackUrl: "/dashboard" })}
-          className="flex items-center gap-3 mx-auto bg-white text-gray-900 font-semibold px-6 py-3 rounded-full hover:bg-gray-100 transition-colors"
+          className="flex items-center gap-3 bg-black text-white text-sm font-semibold px-6 py-3 rounded-full hover:bg-black/80 transition-colors"
         >
-          <svg className="w-5 h-5" viewBox="0 0 24 24">
+          <svg className="w-4 h-4" viewBox="0 0 24 24">
             <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
             <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
             <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" />
@@ -27,10 +54,6 @@ export default function LoginPage() {
           </svg>
           Entrar com Google
         </button>
-
-        <p className="text-xs text-gray-600">
-          Acesso restrito a emails @druidcreative.com.br
-        </p>
       </div>
     </main>
   );
